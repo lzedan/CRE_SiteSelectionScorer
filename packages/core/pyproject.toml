@@ -1,0 +1,13 @@
+[project]
+name = "cre-sites-core"
+version = "0.0.0"
+description = "Pure-Python scoring engine, factor/source protocols, H3 and geo utilities."
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "cre_sites_core"

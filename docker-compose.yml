@@ -1,0 +1,22 @@
+# Local development stack. `api` and `web` services are added for e2e in M5.
+services:
+  db:
+    # Keep in step with the newest RDS PostgreSQL major / PostGIS (ADR-0001) and
+    # POSTGIS_IMAGE in apps/api/tests/integration/test_postgis.py.
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cre}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cre-local-dev}
+      POSTGRES_DB: ${POSTGRES_DB:-cre_sites}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:

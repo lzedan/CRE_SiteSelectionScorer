@@ -1,0 +1,60 @@
+# uv workspace root (virtual: not itself an installable package).
+[project]
+name = "cre-sites-workspace"
+version = "0.0.0"
+requires-python = ">=3.13,<3.14"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/core", "packages/etl", "apps/api"]
+
+[tool.uv.sources]
+cre-sites-core = { workspace = true }
+cre-sites-etl = { workspace = true }
+cre-sites-api = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "cre-sites-core",
+  "cre-sites-etl",
+  "cre-sites-api",
+  "ruff==0.17.8",
+  "mypy==2.5.0",
+  "pytest==9.2.0",
+  "httpx2>=2.18,<3",
+  "testcontainers[postgres]>=4.15,<5",
+  "psycopg[binary]>=3.3,<3.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["apps/web"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S", "PT", "N"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cre_sites_core", "cre_sites_etl", "cre_sites_api"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["packages/core/src", "packages/etl/src", "apps/api/src"]
+mypy_path = ["packages/core/src", "packages/etl/src", "apps/api/src"]
+
+[[tool.mypy.overrides]]
+module = ["testcontainers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["packages/core/tests", "packages/etl/tests", "apps/api/tests"]
+addopts = ["--import-mode=importlib", "--strict-markers"]
+markers = [
+  "integration: needs a Docker engine (Testcontainers PostGIS); deselect with -m 'not integration'",
+]

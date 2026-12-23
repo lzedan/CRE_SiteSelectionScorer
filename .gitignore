@@ -1,0 +1,46 @@
+# Secrets: never commit. .env.example (names only) is the exception.
+.env*
+!.env.example
+
+# Data: never commit datasets, even public ones (brief §14). Fixtures are the exception.
+data/
+*.parquet
+*.gpkg
+*.geojson
+!tests/fixtures/**
+*.pmtiles
+*.mbtiles
+*.shp
+*.shx
+*.prj
+*.cpg
+*.dbf
+*.zip
+*.mdb
+*.duckdb
+*.duckdb.wal
+
+# Infra state / build output
+cdk.out/
+*.tfstate*
+.terraform/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+
+# OS / editors
+.DS_Store
+.idea/

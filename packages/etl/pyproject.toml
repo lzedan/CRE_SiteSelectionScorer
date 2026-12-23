@@ -1,0 +1,16 @@
+[project]
+name = "cre-sites-etl"
+version = "0.0.0"
+description = "fetch / normalize / score / load / tiles CLI for public data sources."
+requires-python = ">=3.13,<3.14"
+dependencies = ["cre-sites-core"]
+
+[project.scripts]
+cre-etl = "cre_sites_etl.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "cre_sites_etl"
